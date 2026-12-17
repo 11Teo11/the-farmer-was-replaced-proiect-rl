@@ -1,5 +1,7 @@
 # The Farmer Was Replaced — proiect RL
 
+Repo: <https://github.com/11Teo11/the-farmer-was-replaced-proiect-rl>
+
 Simulator în Python + adaptor **Gymnasium** pentru jocul *The Farmer Was Replaced*, făcut pentru proiectul de *Introducere în Reinforcement Learning* (FMI, an 3, sem. 1).
 
 Scopul mediului: antrenarea unor agenți RL care **minimizează timpul (tick-urile) necesar pentru a obține o cantitate țintă dintr-un item**, pe două task-uri:
@@ -12,6 +14,16 @@ Scopul mediului: antrenarea unor agenți RL care **minimizează timpul (tick-uri
 Mecanica e modelată după jocul real: fiecare acțiune costă tick-uri (timp), plantele cresc în functie de apă, iarba crește singură pe pajiște, morcovul cere `till` + `plant` + apă, iar ferma e toroidală.
 
 > **Stadiul actual (v0.1):** mediu complet funcțional pentru `grass` și `carrot`, cu API Gymnasium, render ASCII, baseline scriptat, teste. Urmează: antrenarea algoritmilor (Q-learning / DQN / A2C) și exportul politicii în joc.
+
+### Verificat
+
+- [x] `python -m pytest -q` → **19/19 teste trec** (mecanică, costuri în tick-uri, creștere, apă, economie, API Gymnasium, seed, truncare)
+- [x] `examples/check_gym_api.py` → `check_env` OK pe `FarmerGrass-v0` și `FarmerCarrot-v0`
+- [x] `pip install -e ".[dev]"` → pachetul `farmer-sim` se instalează și se importă din orice director
+- [x] `examples/benchmark.py` → baseline random vs heuristic rulat pe 5 seed-uri (tabel mai jos)
+- [ ] validarea față de jocul real prin mod (următorul pas)
+- [ ] `train.py` + algoritmi (Q-learning, Double DQN, A2C)
+- [ ] `export.py` politică → script în dialectul jocului
 
 ---
 
@@ -73,6 +85,8 @@ while not done:
 print(info["ticks"], info["success"], info["collected"])
 env.close()
 ```
+
+Rulează și dintr-un notebook Jupyter (kernel-ul env-ului în care ați făcut `pip install -e ".[dev]"`) sau direct din VSCode cu `python examples/...py`.
 
 Render ASCII (în terminal / notebook):
 
